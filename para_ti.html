@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para ti</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      max-width: 500px;
+      background: #1c1c1c;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    button {
+      background: #ffffff;
+      color: #000;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      opacity: 0.85;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+    .hidden {
+      display: none;
+    }
+    .fade {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card fade" id="step1">
+  <p>
+    Te quiero.<br />
+    Espero que esto te haga ver cuanto es la cantidad que te quiero a mi lado.
+  </p>
+  <button onclick="nextStep(1)">Empezar</button>
+</div>
+
+<div class="card hidden fade" id="step2">
+  <p>
+    ¿Dónde nos conocimos?<br /><br />
+    
+  </p>
+  <input type="text" name="entry.1464921643_sentinel" required / placeholder="Instituto" id="answer1" />
+  <button onclick="hideInputAndNext('step2', 'answer1', this)">Continuar</button>
+</div>
+
+<div class="card hidden fade" id="step3">
+  <p>
+    Antes de seguir,<br />
+     ¿Que hicimos la primera vez que quedamos como pareja?
+  </p>
+   <input type="text" placeholder="Ver Frozen" id="answer2" />
+   <button onclick="hideInputAndNext('step3', 'answer2', this)">Seguir</button>
+</div>
+
+<div class="card hidden fade" id="step4">
+  <p>
+    Esto es honesto.<br />
+    ¿Me puedes dar una segunda oportunidad?
+  </p>
+  <button onclick="nextStep(4)">Sí</button>
+  <button onclick="nextStep(4)">No</button>
+</div>
+
+<div class="card hidden fade" id="step5">
+  <p style="white-space: pre-line; text-align: left;">
+Desde el primer momento todo ha sido increíble, todas las cosas que he hecho contigo han sido magnífica. Cometí el error más grande, pensaba que si te dejaba dejaría de ser una molestia para ti, sabía que estabas mal con todo lo de roquetas y lo único que pensaba era que solo era una carga para ti. No sé si puedo expiar todo lo malo que te he hecho, pero quiero intentarlo de nuevo, porque vales muchísimo la pena, más que cualquier cosa en este mundo. No sé cómo he podido negar la existencia de Dios, si tenía un ángel todo este tiempo conmigo. Espero que puedas perdonarme todo y darme una oportunidad, para demostrarte cuanto te quiero.
+Con cariño,  
+[Titi]
+  </p>
+</div>
+
+<script>
+  function nextStep(step) {
+    document.getElementById("step" + step).classList.add("hidden");
+    document.getElementById("step" + (step + 1)).classList.remove("hidden");
+  }
+
+  function hideInputAndNext(stepDivId, inputId, buttonElement) {
+    // Oculta el input y el botón
+    document.getElementById(inputId).style.display = "none";
+    buttonElement.style.display = "none";
+    // Avanza al siguiente paso
+    nextStep(parseInt(stepDivId.replace("step", "")));
+  }
+</script>
+
+</body>
+</html>
